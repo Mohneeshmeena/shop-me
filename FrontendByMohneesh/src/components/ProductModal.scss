@@ -1,0 +1,245 @@
+.paper-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(34, 32, 30, 0.48);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.paper-modal {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  box-shadow: 0 28px 68px rgba(34, 32, 30, 0.26);
+  animation: modalPop 0.35s var(--ease-editorial);
+
+  &__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-warm);
+    background: var(--white);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: var(--bg-cream);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__media {
+    background: var(--bg-tile);
+    min-width: 0;
+    min-height: 420px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 56px;
+  }
+
+  &__body {
+    min-width: 0;
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__meta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  &__cat {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--sage-soft);
+    color: var(--ink);
+  }
+
+  &__brand {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-subtle);
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  &__rule {
+    width: 72px;
+    height: 2px;
+    background: var(--coral);
+    margin: 14px 0;
+  }
+
+  &__prices {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    .now {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .was {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-subtle);
+      text-decoration: line-through;
+    }
+  }
+
+  &__specs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--bg-cream);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  &__desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  &__stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--status-ok-ink);
+    margin-bottom: 22px;
+  }
+
+  &__footer {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--border-warm);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    gap: 10px;
+
+    button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: var(--bg-cream);
+      }
+    }
+
+    span {
+      min-width: 18px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+  }
+
+  &__cta {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 18px;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .paper-modal {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+    overflow-y: auto;
+
+    &__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    &__body {
+      padding: 24px 20px;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__qty {
+      justify-content: center;
+    }
+  }
+}
